@@ -1,0 +1,5 @@
+DuckDB is well suited for OLAP-style analytics because it uses columnar execution. Most of the queries in this assignment aggregate measures like loan counts and average durations across many rows. Columnar processing allows DuckDB to scan only the necessary columns (such as loan_duration_days or item_key) instead of reading entire rows, which improves performance for group-by operations and filtering.
+
+The star schema design reduced join complexity compared to a normalized operational schema. The fact table connects directly to small, clean dimension tables (date, item, campus). This structure makes analytical queries intuitive and efficient, especially for slicing by month, grouping by campus, or drilling into item categories.
+
+Filtering by time (for example, limiting results to February 2026) reduces the amount of data processed. In a larger warehouse, further optimizations could include partitioning fact data by year or month and using materialized views to pre-aggregate common dashboard metrics like “loans by month and category.”
